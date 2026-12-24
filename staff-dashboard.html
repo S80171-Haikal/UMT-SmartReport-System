@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UMT SmartReport - Staff Dashboard</title>
+  <link rel="stylesheet" href="css/staff-dashboard.css">
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+
+      <a href="staff-dashboard.html" class="brand">
+        <div class="logo-box">
+          <img src="img/umt-logo.png" alt="UMT Logo" class="logo-img"
+               onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+          <span class="logo-fallback" id="logoFallback">U</span>
+        </div>
+        <span class="brand-name">UMT SmartReport</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Notification Bell & Pop-up -->
+      <div class="notif-wrapper">
+        <button class="notif-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-badge" id="notifBadge">2</span>
+        </button>
+
+        <div class="notif-popup" id="notifPopup">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+            <button class="mark-read-btn" id="markAllRead">Mark all read</button>
+          </div>
+
+          <ul class="notif-list">
+            <li class="notif-item unread" data-id="RPT-201">
+              <span class="notif-dot notif-warning"></span>
+              <div class="notif-content">
+                <p><strong>RPT-201</strong> (Office air-conditioning) is <strong>Pending</strong>.</p>
+                <span class="notif-time">2 hours ago</span>
+              </div>
+            </li>
+            <li class="notif-item unread" data-id="RPT-202">
+              <span class="notif-dot notif-info"></span>
+              <div class="notif-content">
+                <p><strong>RPT-202</strong> (Printer not working) is now <strong>In Progress</strong>.</p>
+                <span class="notif-time">Yesterday</span>
+              </div>
+            </li>
+            <li class="notif-item" data-id="RPT-203">
+              <span class="notif-dot notif-success"></span>
+              <div class="notif-content">
+                <p><strong>RPT-203</strong> (Lighting issue) has been <strong>Resolved</strong>.</p>
+                <span class="notif-time">09 Nov 2026</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="notif-footer">
+            <a href="#my-reports" id="viewAllNotif">View all reports</a>
+          </div>
+        </div>
+      </div>
+
+      <span class="divider">|</span>
+      <a href="#profile" class="profile-link">Encik Ahmad Razak</a>
+      <span class="divider">|</span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <!-- Dark overlay for mobile sidebar -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Layout: Sidebar + Content -->
+  <div class="layout">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <p class="nav-title">NAVIGATION</p>
+      <nav class="nav-menu">
+        <a href="staff-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="#submit-report" class="nav-link">Submit Report</a>
+        <a href="#my-reports" class="nav-link">My Reports</a>
+        <a href="#report-status" class="nav-link">Report Status</a>
+        <a href="#feedback" class="nav-link">Feedback</a>
+        <a href="#profile" class="nav-link">Profile</a>
+      </nav>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+
+      <!-- Page Heading -->
+      <section class="welcome-section">
+        <h1>Staff Dashboard</h1>
+        <p class="subtitle">Welcome, Encik Ahmad Razak</p>
+      </section>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card card-total">
+          <p class="stat-label">My Reports</p>
+          <h2 class="stat-value">12</h2>
+        </div>
+
+        <div class="stat-card card-pending">
+          <p class="stat-label">Pending</p>
+          <h2 class="stat-value">03</h2>
+        </div>
+
+        <div class="stat-card card-progress">
+          <p class="stat-label">In Progress</p>
+          <h2 class="stat-value">04</h2>
+        </div>
+
+        <div class="stat-card card-resolved">
+          <p class="stat-label">Resolved</p>
+          <h2 class="stat-value">05</h2>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="section-block">
+        <h3 class="section-title">Quick Actions</h3>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btnSubmitReport">Submit New Report</button>
+          <button class="btn btn-secondary" id="btnMyReports">View My Reports</button>
+        </div>
+      </section>
+
+      <!-- Recent Staff Reports Table -->
+      <section class="section-block">
+        <h3 class="section-title">Recent Staff Reports</h3>
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Issue</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="report-id">RPT-201</td>
+                  <td>Office air-conditioning</td>
+                  <td>12 Nov</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="view-btn" data-id="RPT-201">View</button></td>
+                </tr>
+                <tr>
+                  <td class="report-id">RPT-202</td>
+                  <td>Printer not working</td>
+                  <td>10 Nov</td>
+                  <td><span class="status-badge status-progress">In Progress</span></td>
+                  <td><button class="view-btn" data-id="RPT-202">View</button></td>
+                </tr>
+                <tr>
+                  <td class="report-id">RPT-203</td>
+                  <td>Lighting issue</td>
+                  <td>09 Nov</td>
+                  <td><span class="status-badge status-resolved">Resolved</span></td>
+                  <td><button class="view-btn" data-id="RPT-203">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 UMT SmartReport. All rights reserved. &middot; University Issue Reporting and Management System</p>
+    <div class="footer-links">
+      <a href="#contact">Contact</a>
+      <span>|</span>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </footer>
+
+  <!-- Report Details Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Report Details</h3>
+        <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Issue Photo -->
+        <div class="issue-photo-box">
+          <img id="modalImage" class="issue-photo" alt="Issue photo">
+          <div class="issue-photo-placeholder" id="photoPlaceholder">
+            <span>No photo attached yet</span>
+          </div>
+        </div>
+
+        <p><strong>Report ID:</strong> <span id="modalId">-</span></p>
+        <p><strong>Issue:</strong> <span id="modalIssue">-</span></p>
+        <p><strong>Category:</strong> <span id="modalCategory">-</span></p>
+        <p><strong>Location:</strong> <span id="modalLocation">-</span></p>
+        <p><strong>Date Submitted:</strong> <span id="modalDate">-</span></p>
+        <p><strong>Status:</strong> <span id="modalStatus" class="status-badge">-</span></p>
+        <p><strong>Notes:</strong> <span id="modalNotes">-</span></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/staff-dashboard.js"></script>
+</body>
+</html>

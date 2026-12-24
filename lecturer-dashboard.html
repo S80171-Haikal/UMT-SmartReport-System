@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UMT SmartReport - Lecturer Dashboard</title>
+  <link rel="stylesheet" href="css/lecturer-dashboard.css">
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+
+      <a href="lecturer-dashboard.html" class="brand">
+        <div class="logo-box">
+          <img src="img/umt-logo.png" alt="UMT Logo" class="logo-img"
+               onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+          <span class="logo-fallback" id="logoFallback">U</span>
+        </div>
+        <span class="brand-name">UMT SmartReport</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Notification Bell & Pop-up -->
+      <div class="notif-wrapper">
+        <button class="notif-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-badge" id="notifBadge">3</span>
+        </button>
+
+        <div class="notif-popup" id="notifPopup">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+            <button class="mark-read-btn" id="markAllRead">Mark all read</button>
+          </div>
+
+          <ul class="notif-list">
+            <li class="notif-item unread" data-id="RPT-101" data-notif="N1">
+              <span class="notif-dot notif-warning"></span>
+              <div class="notif-content">
+                <p><strong>RPT-101</strong> (Projector issue) is assigned for your review.</p>
+                <span class="notif-time">1 hour ago</span>
+              </div>
+            </li>
+            <li class="notif-item unread" data-id="RPT-103" data-notif="N2">
+              <span class="notif-dot notif-warning"></span>
+              <div class="notif-content">
+                <p><strong>RPT-103</strong> (Lecture room desk) from Staff C is pending review.</p>
+                <span class="notif-time">3 hours ago</span>
+              </div>
+            </li>
+            <li class="notif-item unread" data-id="RPT-102" data-notif="N3">
+              <span class="notif-dot notif-info"></span>
+              <div class="notif-content">
+                <p><strong>RPT-102</strong> (Wi-Fi access) is currently <strong>In Review</strong>.</p>
+                <span class="notif-time">Yesterday</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="notif-footer">
+            <a href="#updatesSection" id="viewAllNotif">View all updates</a>
+          </div>
+        </div>
+      </div>
+
+      <span class="divider">|</span>
+      <a href="#profile" class="profile-link">Dr. Siti Aminah</a>
+      <span class="divider">|</span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <!-- Dark overlay for mobile sidebar -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Layout: Sidebar + Content -->
+  <div class="layout">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <p class="nav-title">NAVIGATION</p>
+      <nav class="nav-menu">
+        <a href="lecturer-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="#submit-report" class="nav-link">Submit Report</a>
+        <a href="#assigned-reports" class="nav-link">Assigned Reports</a>
+        <a href="#review-reports" class="nav-link">Review Reports</a>
+        <a href="#feedback" class="nav-link">Feedback</a>
+        <a href="#profile" class="nav-link">Profile</a>
+      </nav>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+
+      <!-- Page Heading -->
+      <section class="welcome-section">
+        <h1>Lecturer Dashboard</h1>
+        <p class="subtitle">Welcome, Dr. Siti Aminah</p>
+      </section>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card card-total">
+          <p class="stat-label">Assigned Reports</p>
+          <h2 class="stat-value" id="assignedCount">18</h2>
+        </div>
+
+        <div class="stat-card card-pending">
+          <p class="stat-label">Needs Review</p>
+          <h2 class="stat-value" id="needsReviewCount">06</h2>
+        </div>
+
+        <div class="stat-card card-resolved">
+          <p class="stat-label">Reviewed</p>
+          <h2 class="stat-value" id="reviewedCount">12</h2>
+        </div>
+
+        <div class="stat-card card-notif">
+          <p class="stat-label">Notifications</p>
+          <h2 class="stat-value" id="notifCount">03</h2>
+        </div>
+      </section>
+
+      <!-- Reports Requiring Review Table -->
+      <section class="section-block">
+        <h3 class="section-title">Reports Requiring Review</h3>
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table class="lecturer-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Issue</th>
+                  <th>Submitted By</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-id="RPT-101">
+                  <td class="report-id">RPT-101</td>
+                  <td>Projector issue</td>
+                  <td>Student A</td>
+                  <td>12 Nov</td>
+                  <td><span class="status-badge status-pending">Pending Review</span></td>
+                  <td><button class="review-btn action-btn" data-id="RPT-101">Review</button></td>
+                </tr>
+                <tr data-id="RPT-102">
+                  <td class="report-id">RPT-102</td>
+                  <td>Wi-Fi access</td>
+                  <td>Student B</td>
+                  <td>11 Nov</td>
+                  <td><span class="status-badge status-progress">In Review</span></td>
+                  <td><button class="view-btn action-btn" data-id="RPT-102">View</button></td>
+                </tr>
+                <tr data-id="RPT-103">
+                  <td class="report-id">RPT-103</td>
+                  <td>Lecture room desk</td>
+                  <td>Staff C</td>
+                  <td>10 Nov</td>
+                  <td><span class="status-badge status-pending">Pending Review</span></td>
+                  <td><button class="review-btn action-btn" data-id="RPT-103">Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lecturer Updates / Notifications -->
+      <section class="section-block" id="updatesSection">
+        <h3 class="section-title">Lecturer Updates / Notifications</h3>
+        <div class="updates-card">
+          <div class="updates-header">
+            <span class="updates-subtitle">Recent assignment and review notifications</span>
+            <button class="mark-read-btn" id="markAllUpdatesRead">Mark all read</button>
+          </div>
+
+          <ul class="updates-list">
+            <li class="update-item unread" data-id="RPT-101" data-notif="N1">
+              <span class="notif-dot notif-warning"></span>
+              <div class="update-content">
+                <p><strong>RPT-101</strong> &ndash; Projector issue submitted by Student A was assigned to you for review.</p>
+                <span class="notif-time">1 hour ago &middot; Click to review</span>
+              </div>
+            </li>
+            <li class="update-item unread" data-id="RPT-103" data-notif="N2">
+              <span class="notif-dot notif-warning"></span>
+              <div class="update-content">
+                <p><strong>RPT-103</strong> &ndash; Lecture room desk report from Staff C is pending your verification.</p>
+                <span class="notif-time">3 hours ago &middot; Click to review</span>
+              </div>
+            </li>
+            <li class="update-item unread" data-id="RPT-102" data-notif="N3">
+              <span class="notif-dot notif-info"></span>
+              <div class="update-content">
+                <p><strong>RPT-102</strong> &ndash; Wi-Fi access review status was updated to <strong>In Review</strong>.</p>
+                <span class="notif-time">Yesterday &middot; Click to view</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 UMT SmartReport. All rights reserved. &middot; University Issue Reporting and Management System</p>
+    <div class="footer-links">
+      <a href="#contact">Contact</a>
+      <span>|</span>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </footer>
+
+  <!-- Review / View Report Modal -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Review Report</h3>
+        <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body lecturer-modal-body">
+        <!-- Issue Photo -->
+        <div class="issue-photo-box">
+          <img id="modalImage" class="issue-photo" alt="Issue photo">
+          <div class="issue-photo-placeholder" id="photoPlaceholder">
+            <span>No photo attached yet</span>
+          </div>
+        </div>
+
+        <div class="detail-list">
+          <div class="detail-row">
+            <strong>Report ID</strong>
+            <span id="modalId">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Issue</strong>
+            <span id="modalIssue">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Submitted By</strong>
+            <span id="modalSubmittedBy">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Category</strong>
+            <span id="modalCategory">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Location</strong>
+            <span id="modalLocation">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Date Submitted</strong>
+            <span id="modalDate">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Current Status</strong>
+            <span id="modalStatus" class="status-badge">-</span>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <strong>Description</strong>
+          <p id="modalStudentNotes">-</p>
+        </div>
+
+        <div class="review-form">
+          <label for="reviewStatus">Update Status</label>
+          <select id="reviewStatus">
+            <option value="Pending Review">Pending Review</option>
+            <option value="In Review">In Review</option>
+            <option value="Reviewed">Reviewed</option>
+          </select>
+
+          <label for="reviewNote">Review Note / Feedback</label>
+          <textarea id="reviewNote" rows="3" placeholder="Write a short remark or feedback..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCloseBtn">Close</button>
+        <button class="btn btn-primary" id="saveReviewBtn">Save Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lecturer-dashboard.js"></script>
+</body>
+</html>

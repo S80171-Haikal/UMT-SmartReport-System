@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UMT SmartReport - Maintenance Dashboard</title>
+  <link rel="stylesheet" href="css/maintenance-dashboard.css">
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+
+      <a href="maintenance-dashboard.html" class="brand">
+        <div class="logo-box">
+          <img src="img/umt-logo.png" alt="UMT Logo" class="logo-img"
+               onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+          <span class="logo-fallback" id="logoFallback">U</span>
+        </div>
+        <span class="brand-name">UMT SmartReport</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Notification Bell & Pop-up -->
+      <div class="notif-wrapper">
+        <button class="notif-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-badge" id="notifBadge">2</span>
+        </button>
+
+        <div class="notif-popup" id="notifPopup">
+          <div class="notif-header">
+            <h4>Notifications</h4>
+            <button class="mark-read-btn" id="markAllRead">Mark all read</button>
+          </div>
+
+          <ul class="notif-list">
+            <li class="notif-item unread" data-id="TSK-302">
+              <span class="notif-dot notif-error"></span>
+              <div class="notif-content">
+                <p><strong>TSK-302</strong> (Electrical fault) marked <strong>High</strong> priority.</p>
+                <span class="notif-time">30 mins ago</span>
+              </div>
+            </li>
+            <li class="notif-item unread" data-id="TSK-301">
+              <span class="notif-dot notif-warning"></span>
+              <div class="notif-content">
+                <p><strong>TSK-301</strong> (Repair classroom chair) assigned to your team.</p>
+                <span class="notif-time">2 hours ago</span>
+              </div>
+            </li>
+            <li class="notif-item" data-id="TSK-304">
+              <span class="notif-dot notif-success"></span>
+              <div class="notif-content">
+                <p><strong>TSK-304</strong> repair finished. Ready to mark completed.</p>
+                <span class="notif-time">Yesterday</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="notif-footer">
+            <a href="#assignedTasksSection" id="viewAllNotif">View assigned tasks</a>
+          </div>
+        </div>
+      </div>
+
+      <span class="divider">|</span>
+      <a href="#profile" class="profile-link">Maintenance Team</a>
+      <span class="divider">|</span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <!-- Dark overlay for mobile sidebar -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Layout: Sidebar + Content -->
+  <div class="layout">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <p class="nav-title">NAVIGATION</p>
+      <nav class="nav-menu">
+        <a href="maintenance-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="#assignedTasksSection" class="nav-link">Assigned Tasks</a>
+        <a href="#taskActionsSection" class="nav-link">Accept Tasks</a>
+        <a href="#taskUpdatePanel" class="nav-link">Update Repair Status</a>
+        <a href="#taskUpdatePanel" class="nav-link">Upload Repair Notes</a>
+        <a href="#completed-tasks" class="nav-link">Completed Tasks</a>
+      </nav>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+
+      <!-- Page Heading -->
+      <section class="welcome-section">
+        <h1>Maintenance Staff &amp; Technical Dashboard</h1>
+        <p class="subtitle">Welcome, Maintenance Team</p>
+      </section>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card card-total">
+          <p class="stat-label">Assigned Tasks</p>
+          <h2 class="stat-value" id="assignedCount">12</h2>
+        </div>
+
+        <div class="stat-card card-accepted">
+          <p class="stat-label">Accepted Tasks</p>
+          <h2 class="stat-value" id="acceptedCount">05</h2>
+        </div>
+
+        <div class="stat-card card-repair">
+          <p class="stat-label">In Repair</p>
+          <h2 class="stat-value" id="inRepairCount">04</h2>
+        </div>
+
+        <div class="stat-card card-completed">
+          <p class="stat-label">Completed</p>
+          <h2 class="stat-value" id="completedCount">03</h2>
+        </div>
+      </section>
+
+      <!-- Maintenance Task Actions -->
+      <section class="section-block" id="taskActionsSection">
+        <h3 class="section-title">Maintenance Task Actions</h3>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btnAcceptTask">Accept Task</button>
+          <button class="btn btn-secondary" id="btnUpdateStatus">Update Repair Status</button>
+          <button class="btn btn-secondary" id="btnUploadNotes">Upload Repair Notes</button>
+          <button class="btn btn-secondary" id="btnMarkCompleted">Mark Completed</button>
+        </div>
+      </section>
+
+      <!-- Assigned Maintenance Tasks Table -->
+      <section class="section-block" id="assignedTasksSection">
+        <h3 class="section-title">Assigned Maintenance Tasks</h3>
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table class="maintenance-table">
+              <thead>
+                <tr>
+                  <th>Task ID</th>
+                  <th>Issue / Location</th>
+                  <th>Priority</th>
+                  <th>Current Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-id="TSK-301">
+                  <td><button type="button" class="task-id-btn" data-id="TSK-301" title="View issue photo">TSK-301</button></td>
+                  <td>
+                    <span class="issue-title">Repair classroom chair</span>
+                    <span class="issue-location">Block B, Lecture Room 204</span>
+                  </td>
+                  <td><span class="priority-badge priority-medium">Medium</span></td>
+                  <td><span class="status-badge status-assigned">Assigned</span></td>
+                  <td><button type="button" class="row-action-btn action-primary-btn" data-id="TSK-301" data-action="accept">Accept</button></td>
+                </tr>
+                <tr data-id="TSK-302">
+                  <td><button type="button" class="task-id-btn" data-id="TSK-302" title="View issue photo">TSK-302</button></td>
+                  <td>
+                    <span class="issue-title">Inspect electrical fault</span>
+                    <span class="issue-location">Block D, Computer Lab 2</span>
+                  </td>
+                  <td><span class="priority-badge priority-high">High</span></td>
+                  <td><span class="status-badge status-accepted">Accepted</span></td>
+                  <td><button type="button" class="row-action-btn action-soft-btn" data-id="TSK-302" data-action="update">Update</button></td>
+                </tr>
+                <tr data-id="TSK-303">
+                  <td><button type="button" class="task-id-btn" data-id="TSK-303" title="View issue photo">TSK-303</button></td>
+                  <td>
+                    <span class="issue-title">Leaking washroom tap</span>
+                    <span class="issue-location">Block A, Ground Floor Washroom</span>
+                  </td>
+                  <td><span class="priority-badge priority-medium">Medium</span></td>
+                  <td><span class="status-badge status-repair">In Repair</span></td>
+                  <td><button type="button" class="row-action-btn action-soft-btn" data-id="TSK-303" data-action="notes">Upload Notes</button></td>
+                </tr>
+                <tr data-id="TSK-304">
+                  <td><button type="button" class="task-id-btn" data-id="TSK-304" title="View issue photo">TSK-304</button></td>
+                  <td>
+                    <span class="issue-title">Projector not working</span>
+                    <span class="issue-location">Block C, Lecture Hall 1</span>
+                  </td>
+                  <td><span class="priority-badge priority-low">Low</span></td>
+                  <td><span class="status-badge status-done">Repair Done</span></td>
+                  <td><button type="button" class="row-action-btn action-success-btn" data-id="TSK-304" data-action="complete">Mark Completed</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task Update Panel -->
+      <section class="section-block" id="taskUpdatePanel">
+        <h3 class="section-title">Task Update Panel</h3>
+        <div class="update-panel-card">
+          <form class="update-panel-grid" id="taskUpdateForm">
+            <!-- Left Side: Form Controls -->
+            <div class="form-side">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="taskSelect">Select Task</label>
+                  <select id="taskSelect">
+                    <option value="TSK-301">TSK-301 &ndash; Repair classroom chair</option>
+                    <option value="TSK-302">TSK-302 &ndash; Inspect electrical fault</option>
+                    <option value="TSK-303">TSK-303 &ndash; Leaking washroom tap</option>
+                    <option value="TSK-304">TSK-304 &ndash; Projector not working</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="statusSelect">Repair Status</label>
+                  <select id="statusSelect">
+                    <option value="Assigned">Assigned</option>
+                    <option value="Accepted">Accepted</option>
+                    <option value="In Repair">In Repair</option>
+                    <option value="Repair Done">Repair Done</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="taskNotes">Repair Notes</label>
+                <textarea id="taskNotes" rows="3" placeholder="Write inspection findings or repair updates..."></textarea>
+              </div>
+
+              <div class="form-footer-row">
+                <div class="file-upload-group">
+                  <label for="taskAttachment" class="file-btn">Attach Photo</label>
+                  <input type="file" id="taskAttachment" accept="image/*" hidden>
+                  <span class="file-name" id="attachmentName">No file chosen</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="saveUpdateBtn">Save Update</button>
+              </div>
+            </div>
+
+            <!-- Right Side: Issue Photo Preview -->
+            <div class="preview-side">
+              <p class="preview-label">Issue Photo</p>
+              <div class="panel-photo-box">
+                <img id="panelPhoto" class="issue-photo" alt="Selected task photo">
+                <div class="issue-photo-placeholder" id="panelPhotoPlaceholder">
+                  <span>No photo attached yet</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnViewFullPhoto">View Full Details</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 UMT SmartReport. All rights reserved. &middot; University Issue Reporting and Management System</p>
+    <div class="footer-links">
+      <a href="#contact">Contact</a>
+      <span>|</span>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </footer>
+
+  <!-- Task Details & Photo Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Task Details</h3>
+        <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Issue Photo -->
+        <div class="issue-photo-box">
+          <img id="modalImage" class="issue-photo" alt="Issue photo">
+          <div class="issue-photo-placeholder" id="photoPlaceholder">
+            <span>No photo attached yet</span>
+          </div>
+        </div>
+
+        <p><strong>Task ID:</strong> <span id="modalId">-</span></p>
+        <p><strong>Issue:</strong> <span id="modalIssue">-</span></p>
+        <p><strong>Location:</strong> <span id="modalLocation">-</span></p>
+        <p><strong>Reported By:</strong> <span id="modalReportedBy">-</span></p>
+        <p><strong>Priority:</strong> <span id="modalPriority" class="priority-badge">-</span></p>
+        <p><strong>Current Status:</strong> <span id="modalStatus" class="status-badge">-</span></p>
+        <p><strong>Repair Notes:</strong> <span id="modalNotes">-</span></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/maintenance-dashboard.js"></script>
+</body>
+</html>
