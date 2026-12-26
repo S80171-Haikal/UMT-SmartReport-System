@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit a new campus issue report.">
+  <meta name="keywords" content="UMT, SmartReport, campus, report">
+  <title>Submit Report | UMT SmartReport</title>
+  <link rel="stylesheet" href="css/report-pages.css">
+</head>
+
+<body>
+  <header>
+    <div class="brand"><img src="img/umt-logo.png" alt="UMT Logo" class="logo"> UMT SmartReport</div>
+    <nav><a href="student-dashboard.html" class="dash-link">Dashboard</a><a href="submit-report.html" class="active" aria-current="page">Submit Report</a><a href="my-reports.html">My Reports</a><a href="report-status.html">Report Status</a></nav>
+    <div class="user"><span id="userName">Muhammad Haikal</span> | <a href="login.html">Log out</a></div>
+  </header>
+
+  <main>
+    <h1>Submit a New Report</h1>
+    <p class="intro">Provide details about the issue you want to report.</p>
+
+    <form id="reportForm" class="submit-layout">
+      <div>
+        <label for="title">Report Title</label>
+        <input type="text" id="title" placeholder="Enter here" required>
+        <label for="category">Issue Category</label>
+        <select id="category" required><option value="">Select category</option><option>Facilities</option><option>ICT</option><option>Cleanliness</option><option>Other</option></select>
+        <label for="location">Location / Building / Room</label>
+        <input type="text" id="location" placeholder="Enter here" required>
+        <label for="priority">Priority</label>
+        <select id="priority" required><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option></select>
+        <label for="description">Issue Description</label>
+        <textarea id="description" rows="5" placeholder="Describe the issue and relevant details..." required></textarea>
+        <button type="submit" class="btn primary">Submit Report</button>
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      </div>
+
+      <aside class="card">
+        <h2>Supporting Images</h2>
+        <label for="images" class="upload">Upload / Browse</label>
+        <input type="file" id="images" accept=".jpg,.jpeg,.png" multiple>
+        <p class="hint">Accepted file types: JPG / PNG</p>
+      </aside>
+    </form>
+  </main>
+
+  <footer>
+    <span>UMT SmartReport | University Issue Reporting and Management System</span>
+    <span><a href="mailto:smartreport@example.com">Contact</a> | <a href="privacy.html">Privacy</a> | <a href="https://www.umt.edu.my" target="_blank" rel="noopener">UMT Website</a></span>
+  </footer>
+  <script src="js/report-pages.js"></script>
+</body>
+</html>
