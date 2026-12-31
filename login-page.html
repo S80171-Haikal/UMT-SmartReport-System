@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to UMT SmartReport — the University Issue Reporting and Management System.">
+  <title>Login — UMT SmartReport</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='5' fill='%23ffffff' stroke='%23222222' stroke-width='2.5'/%3E%3Ctext x='18' y='24.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='20' font-weight='700' fill='%23141414'%3EU%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Navigation Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand" id="brand-link" aria-label="UMT SmartReport Home">
+          <span class="brand-badge" aria-hidden="true">U</span>
+          <span class="brand-name">UMT SmartReport</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link" id="nav-home" data-info-title="Home" data-info-body="UMT SmartReport helps students and staff report campus facility, IT, and safety issues and track resolution progress in real time.">Home</a></li>
+            <li><a href="#about" class="nav-link" id="nav-about" data-info-title="About Us" data-info-body="UMT SmartReport is the University Issue Reporting and Management System designed to streamline communication between the campus community and maintenance teams.">About Us</a></li>
+            <li><a href="#contact" class="nav-link" id="nav-contact" data-info-title="Contact Us" data-info-body="Need assistance with your account or an urgent campus report? Reach out to the UMT SmartReport Helpdesk at support@smartreport.umt.edu.my or call +609-668 4100.">Contact Us</a></li>
+            <li><a href="#login" class="nav-link is-active" id="nav-login" aria-current="page">Login</a></li>
+            <li><a href="#register" class="nav-link" id="nav-register" data-action="register">Register</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Login Content -->
+    <main class="main-content" id="main-content">
+      <section class="auth-section" aria-labelledby="login-heading">
+        <div class="login-card" id="login-card">
+          <h1 class="card-title" id="login-heading">Login to UMT SmartReport</h1>
+
+          <!-- Status Banner (hidden until form action occurs) -->
+          <div class="status-banner" id="status-banner" role="alert" aria-live="polite" hidden></div>
+
+          <form class="login-form" id="login-form" novalidate>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="text"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="Enter your id"
+                autocomplete="username"
+                aria-describedby="email-error"
+                required
+              >
+              <p class="field-error" id="email-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input has-toggle"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                  aria-describedby="password-error"
+                  required
+                >
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                    <line x1="2" y1="2" x2="22" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="field-error" id="password-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn-login" id="login-submit">
+              <span class="btn-text">Login</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+        </div>
+
+        <p class="auth-links">
+          <a href="#forgot-password" class="aux-link" id="forgot-password-link" data-action="forgot">Forgot password?</a>
+          <span class="link-divider" aria-hidden="true">|</span>
+          <a href="#register" class="aux-link" id="create-account-link" data-action="register">Create an account</a>
+        </p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">
+          UMT SmartReport <span class="footer-pipe" aria-hidden="true">|</span> University Issue Reporting and Management System
+        </p>
+        <div class="footer-links">
+          <a href="#contact" class="footer-link" id="footer-contact" data-info-title="Contact" data-info-body="For technical support or issue escalation, email support@smartreport.umt.edu.my or visit the IT Service Desk during office hours (Sun–Thu, 8:00 AM – 5:00 PM).">Contact</a>
+          <span class="footer-pipe" aria-hidden="true">|</span>
+          <a href="#privacy" class="footer-link" id="footer-privacy" data-info-title="Privacy" data-info-body="Your university ID, contact details, and submitted reports are used strictly for issue resolution and campus service improvement in accordance with university data protection guidelines.">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightweight Dialog Modal for Secondary Links -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Notice</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer">
+        <button type="button" class="btn-modal-primary" id="modal-ok">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
