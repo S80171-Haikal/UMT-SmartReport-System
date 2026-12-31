@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit feedback on resolved campus issue reports in UMT SmartReport.">
+  <title>Feedback | UMT SmartReport</title>
+  <link rel="icon" type="image/png" href="img\umt-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+  <!-- Header / Top Navigation Bar (Authenticated view matching Figma & example) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#dashboard" class="brand" id="brand-link" aria-label="UMT SmartReport Home">
+        <span class="brand-logo">
+          <img src="img\umt-logo.png" alt="Logo Universiti Malaysia Terengganu">
+        </span>
+        <span class="brand-name">UMT SmartReport</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="#profile" class="profile-link" id="profile-link" aria-label="View User Profile">
+          <span class="profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.5"/>
+              <path d="M5 19.5C6.4 16 9 14.2 12 14.2C15 14.2 17.6 16 19 19.5"/>
+            </svg>
+          </span>
+          <span class="profile-name">User Profile</span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <a href="login.html" class="btn-logout" id="logout-btn">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="feedback-section" aria-labelledby="feedback-heading">
+      <div class="section-heading">
+        <h1 id="feedback-heading">Feedback Form</h1>
+        <p class="section-subtitle">Share your experience with how your campus issue report was resolved</p>
+      </div>
+
+      <div class="feedback-card">
+        <!-- Inline Status / Validation Banner -->
+        <div class="alert-banner" id="alert-banner" role="alert" aria-live="polite" hidden>
+          <span class="alert-icon" id="alert-icon" aria-hidden="true"></span>
+          <span class="alert-message" id="alert-message"></span>
+        </div>
+
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <!-- 1. Related Report -->
+          <div class="form-group">
+            <label for="related-report" class="form-label">Related Report</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3.5H14.5L18.5 7.5V20.5H6V3.5Z"/>
+                  <path d="M14 3.5V8H18.5"/>
+                  <line x1="9" y1="12" x2="15.5" y2="12"/>
+                  <line x1="9" y1="15.5" x2="13.5" y2="15.5"/>
+                </svg>
+              </span>
+              <select
+                id="related-report"
+                name="relatedReport"
+                class="form-input form-select"
+                aria-describedby="report-error report-meta"
+                required
+              >
+                <option value="" disabled selected>Select completed report</option>
+                <option
+                  value="RPT-2026-041"
+                  data-category="Facilities"
+                  data-location="DK1, FSKM"
+                  data-date="28 Dec 2026"
+                >
+                  #RPT-2026-041 — Broken Air Conditioner (DK1, FSKM)
+                </option>
+                <option
+                  value="RPT-2026-038"
+                  data-category="Internet &amp; IT"
+                  data-location="PSNZ Library, Level 2"
+                  data-date="22 Dec 2026"
+                >
+                  #RPT-2026-038 — Wi-Fi Connectivity Issue (PSNZ Library)
+                </option>
+                <option
+                  value="RPT-2026-029"
+                  data-category="Electrical"
+                  data-location="Kolej Ibnu Sina, Block B"
+                  data-date="15 Dec 2026"
+                >
+                  #RPT-2026-029 — Flickering Corridor Lights (Kolej Ibnu Sina)
+                </option>
+                <option
+                  value="RPT-2026-024"
+                  data-category="Cleanliness"
+                  data-location="Student Café Complex"
+                  data-date="09 Dec 2026"
+                >
+                  #RPT-2026-024 — Leaking Sink Pipe (Student Café Complex)
+                </option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Selected report summary pill -->
+            <div class="report-meta" id="report-meta" hidden>
+              <span class="meta-badge" id="meta-status">Resolved</span>
+              <span class="meta-item" id="meta-category"></span>
+              <span class="meta-dot" aria-hidden="true">•</span>
+              <span class="meta-item" id="meta-location"></span>
+              <span class="meta-dot" aria-hidden="true">•</span>
+              <span class="meta-item" id="meta-date"></span>
+            </div>
+
+            <p class="field-error" id="report-error" role="alert"></p>
+          </div>
+
+          <!-- 2. Rate your experience [1][2][3][4][5] -->
+          <div class="form-group">
+            <div class="label-row">
+              <span class="form-label" id="rating-label">Rate your experience</span>
+              <span class="rating-feedback" id="rating-feedback" hidden></span>
+            </div>
+            <div
+              class="rating-group"
+              id="rating-group"
+              role="radiogroup"
+              aria-labelledby="rating-label"
+              aria-describedby="rating-error"
+            >
+              <button type="button" class="rating-btn" role="radio" aria-checked="false" data-value="1">1</button>
+              <button type="button" class="rating-btn" role="radio" aria-checked="false" data-value="2">2</button>
+              <button type="button" class="rating-btn" role="radio" aria-checked="false" data-value="3">3</button>
+              <button type="button" class="rating-btn" role="radio" aria-checked="false" data-value="4">4</button>
+              <button type="button" class="rating-btn" role="radio" aria-checked="false" data-value="5">5</button>
+            </div>
+            <input type="hidden" id="rating-value" name="rating" value="">
+            <div class="rating-scale-hint" aria-hidden="true">
+              <span>Very Poor</span>
+              <span>Excellent</span>
+            </div>
+            <p class="field-error" id="rating-error" role="alert"></p>
+          </div>
+
+          <!-- 3. Comments -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="comments" class="form-label">Comments</label>
+              <span class="char-counter" id="char-counter">0 / 500</span>
+            </div>
+            <textarea
+              id="comments"
+              name="comments"
+              class="form-textarea"
+              rows="5"
+              maxlength="500"
+              placeholder="Write your feedback..."
+              aria-describedby="comments-error char-counter"
+              required
+            ></textarea>
+            <p class="field-error" id="comments-error" role="alert"></p>
+          </div>
+
+          <!-- Action Buttons (Matching Figma side-by-side layout) -->
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submit-feedback">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-text">Submit Feedback</span>
+            </button>
+            <button type="button" class="btn-secondary" id="cancel-feedback">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">UMT SmartReport <span class="footer-sep" aria-hidden="true">|</span> University Issue Reporting and Management System</p>
+      <div class="footer-links">
+        <a href="#contact" id="footer-contact">Contact</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="#privacy" id="footer-privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cancel Confirmation Modal (only shown if form has unsaved edits) -->
+  <div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden>
+    <div class="modal-card">
+      <h2 id="cancel-modal-title">Discard feedback?</h2>
+      <p class="modal-description">
+        You have unsaved changes in your feedback form. Are you sure you want to clear them?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary btn-modal" id="keep-editing-btn">Keep Editing</button>
+        <button type="button" class="btn-danger btn-modal" id="confirm-discard-btn">Discard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/feedback.js"></script>
+</body>
+</html>
