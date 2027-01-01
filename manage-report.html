@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMT SmartReport | Manage Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">UMT SmartReport</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="manage-reports.html" class="active">Manage Reports</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="manage-hero">
+        <h1>Manage Reports</h1>
+        <p>View and manage submitted university issue reports.</p>
+    </section>
+
+    <!-- Dashboard Summary -->
+    <section class="report-dashboard">
+
+        <div class="summary-card">
+            <h3>Total Reports</h3>
+            <h2 id="totalReports">4</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending</h3>
+            <h2 id="pendingReports">2</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>In Progress</h3>
+            <h2 id="progressReports">1</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Completed</h3>
+            <h2 id="completedReports">1</h2>
+        </div>
+
+    </section>
+
+    <!-- Report Management -->
+    <section class="manage-section">
+
+        <div class="manage-heading">
+            <div>
+                <h2>Submitted Reports</h2>
+                <p>Review and monitor university issue reports.</p>
+            </div>
+
+            <input
+                type="text"
+                id="searchReport"
+                placeholder="Search reports..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table id="reportTable">
+
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Issue Title</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>R001</td>
+                        <td>Broken Classroom Chair</td>
+                        <td>Facilities</td>
+                        <td>20/12/2026</td>
+                        <td>
+                            <span class="status pending">Pending</span>
+                        </td>
+                        <td>
+                            <button class="action-btn"
+                                onclick="updateStatus(this)">
+                                Update
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>R002</td>
+                        <td>Damaged Street Light</td>
+                        <td>Electrical</td>
+                        <td>21/12/2026</td>
+                        <td>
+                            <span class="status progress">In Progress</span>
+                        </td>
+                        <td>
+                            <button class="action-btn"
+                                onclick="updateStatus(this)">
+                                Update
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>R003</td>
+                        <td>Water Leakage</td>
+                        <td>Maintenance</td>
+                        <td>22/12/2026</td>
+                        <td>
+                            <span class="status completed">Completed</span>
+                        </td>
+                        <td>
+                            <button class="action-btn"
+                                onclick="updateStatus(this)">
+                                Update
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>R004</td>
+                        <td>Air Conditioning Problem</td>
+                        <td>Facilities</td>
+                        <td>23/12/2026</td>
+                        <td>
+                            <span class="status pending">Pending</span>
+                        </td>
+                        <td>
+                            <button class="action-btn"
+                                onclick="updateStatus(this)">
+                                Update
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 UMT SmartReport.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
