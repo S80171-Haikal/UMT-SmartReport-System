@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create an account on UMT SmartReport — University Issue Reporting and Management System.">
+  <title>Register | UMT SmartReport</title>
+  <link rel="icon" type="image/png" href="img\umt-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" id="brand-link" aria-label="UMT SmartReport Home">
+        <span class="brand-logo">
+          <img src="img\umt-logo.png" alt="Logo Universiti Malaysia Terengganu">
+        </span>
+        <span class="brand-name">UMT SmartReport</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link" id="nav-home">Home</a>
+        <a href="#about" class="nav-link" id="nav-about">About Us</a>
+        <a href="#contact" class="nav-link" id="nav-contact">Contact Us</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="login.html" class="nav-link" id="nav-login">Login</a>
+        <a href="register.html" class="nav-link nav-register is-active" id="nav-register" aria-current="page">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="register-section" aria-labelledby="register-heading">
+      <div class="section-heading">
+        <h1 id="register-heading">Create Account</h1>
+        <p class="section-subtitle">Join UMT SmartReport to submit and track campus issues</p>
+      </div>
+
+      <div class="register-card">
+        <!-- Inline Status / Validation Banner -->
+        <div class="alert-banner" id="alert-banner" role="alert" aria-live="polite" hidden>
+          <span class="alert-icon" id="alert-icon" aria-hidden="true"></span>
+          <span class="alert-message" id="alert-message"></span>
+        </div>
+
+        <form id="register-form" class="register-form" novalidate>
+          <!-- 1. Full Name -->
+          <div class="form-group">
+            <label for="full-name" class="form-label">Full Name</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4.5 20C5.8 16.2 8.7 14 12 14C15.3 14 18.2 16.2 19.5 20"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                class="form-input"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                aria-describedby="full-name-error"
+                required
+              >
+            </div>
+            <p class="field-error" id="full-name-error" role="alert"></p>
+          </div>
+
+          <!-- 2. Email Address -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                  <path d="M3.5 7L12 13L20.5 7"/>
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="e.g. s80171@ocean.umt.edu.my"
+                autocomplete="email"
+                aria-describedby="email-error"
+                required
+              >
+            </div>
+            <p class="field-error" id="email-error" role="alert"></p>
+          </div>
+
+          <!-- 3. User Role -->
+          <div class="form-group">
+            <label for="user-role" class="form-label">User Role</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z"/>
+                  <path d="M6.5 9.5V15C6.5 16.9 9 18.5 12 18.5C15 18.5 17.5 16.9 17.5 15V9.5"/>
+                </svg>
+              </span>
+              <select
+                id="user-role"
+                name="userRole"
+                class="form-input form-select"
+                aria-describedby="user-role-error"
+                required
+              >
+                <option value="" disabled selected>Select your role</option>
+                <option value="student">Student</option>
+                <option value="staff">Staff / Lecturer</option>
+                <option value="technician">Maintenance / Technician</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </div>
+            <p class="field-error" id="user-role-error" role="alert"></p>
+          </div>
+
+          <!-- 4. Student / Staff ID -->
+          <div class="form-group">
+            <label for="member-id" class="form-label" id="member-id-label">Student / Staff ID</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                  <circle cx="9" cy="11.5" r="2"/>
+                  <path d="M13.5 10H18"/>
+                  <path d="M13.5 13.5H17"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="member-id"
+                name="memberId"
+                class="form-input"
+                placeholder="e.g. S80171 or STF1024"
+                aria-describedby="member-id-error"
+                required
+              >
+            </div>
+            <p class="field-error" id="member-id-error" role="alert"></p>
+          </div>
+
+          <!-- 5. Department / Faculty -->
+          <div class="form-group">
+            <label for="department" class="form-label">Department / Faculty</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20H20"/>
+                  <path d="M6 20V8L12 4L18 8V20"/>
+                  <path d="M10 12H14"/>
+                  <path d="M12 16V20"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="department"
+                name="department"
+                class="form-input"
+                list="umt-departments"
+                placeholder="Select or type your faculty / department"
+                aria-describedby="department-error"
+                required
+              >
+              <datalist id="umt-departments">
+                <option value="Faculty of Computer Science and Mathematics (FSKM)">
+                <option value="Faculty of Science and Marine Environment (FSSM)">
+                <option value="Faculty of Fisheries and Food Science (FPSM)">
+                <option value="Faculty of Ocean Engineering Technology and Informatics (FTKKI)">
+                <option value="Faculty of Business, Economics and Social Development (FPEPS)">
+                <option value="Faculty of Maritime Studies (FPM)">
+                <option value="Student Affairs &amp; Alumni (HEPA)">
+                <option value="Development &amp; Facilities Management">
+                <option value="Information Technology Centre (PITA)">
+              </datalist>
+            </div>
+            <p class="field-error" id="department-error" role="alert"></p>
+          </div>
+
+          <!-- 6. Password -->
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+                  <path d="M8 10.5V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10.5"/>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input has-toggle"
+                placeholder="Minimum 8 characters"
+                autocomplete="new-password"
+                aria-describedby="password-error password-strength-text"
+                required
+              >
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.2 12C4 7.8 7.7 5.5 12 5.5C16.3 5.5 20 7.8 21.8 12C20 16.2 16.3 18.5 12 18.5C7.7 18.5 4 16.2 2.2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3L21 21"/>
+                  <path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"/>
+                  <path d="M9.9 5.8A9.8 9.8 0 0 1 12 5.5C16.3 5.5 20 7.8 21.8 12A13.1 13.1 0 0 1 18.2 16.4"/>
+                  <path d="M6.2 6.6A13.4 13.4 0 0 0 2.2 12C4 16.2 7.7 18.5 12 18.5C13.6 18.5 15.1 18.2 16.4 17.6"/>
+                </svg>
+              </button>
+            </div>
+            <!-- Password strength meter -->
+            <div class="strength-meter" id="strength-meter" hidden>
+              <div class="strength-track" aria-hidden="true">
+                <div class="strength-bar" id="strength-bar"></div>
+              </div>
+              <span class="strength-label" id="password-strength-text"></span>
+            </div>
+            <p class="field-error" id="password-error" role="alert"></p>
+          </div>
+
+          <!-- 7. Confirm Password -->
+          <div class="form-group">
+            <label for="confirm-password" class="form-label">Confirm Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3L5 6V11.5C5 16 8 19.8 12 21C16 19.8 19 16 19 11.5V6L12 3Z"/>
+                  <path d="M9 12L11 14L15.2 9.8"/>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirmPassword"
+                class="form-input has-toggle"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                aria-describedby="confirm-password-error"
+                required
+              >
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="confirm-password"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.2 12C4 7.8 7.7 5.5 12 5.5C16.3 5.5 20 7.8 21.8 12C20 16.2 16.3 18.5 12 18.5C7.7 18.5 4 16.2 2.2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3L21 21"/>
+                  <path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"/>
+                  <path d="M9.9 5.8A9.8 9.8 0 0 1 12 5.5C16.3 5.5 20 7.8 21.8 12A13.1 13.1 0 0 1 18.2 16.4"/>
+                  <path d="M6.2 6.6A13.4 13.4 0 0 0 2.2 12C4 16.2 7.7 18.5 12 18.5C13.6 18.5 15.1 18.2 16.4 17.6"/>
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="confirm-password-error" role="alert"></p>
+          </div>
+
+          <!-- Submit Button (Centered like Figma Wireframe) -->
+          <div class="form-actions">
+            <button type="submit" class="btn-register" id="register-submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-text">Register</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Bottom Link Matching Figma Wireframe -->
+      <p class="auth-prompt">
+        Already have an account? <a href="login.html" id="login-link">Login</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">UMT SmartReport <span class="footer-sep" aria-hidden="true">|</span> University Issue Reporting and Management System</p>
+      <div class="footer-links">
+        <a href="#contact" id="footer-contact">Contact</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="#privacy" id="footer-privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/register.js"></script>
+</body>
+</html>

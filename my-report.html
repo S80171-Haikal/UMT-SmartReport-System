@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reports | UMT SmartReport</title>
+  <link rel="stylesheet" href="css/report-pages.css">
+</head>
+
+<body>
+  <header>
+    <div class="brand"><img src="img/umt-logo.png" alt="UMT Logo" class="logo"> UMT SmartReport</div>
+    <nav><a href="student-dashboard.html" class="dash-link">Dashboard</a><a href="submit-report.html">Submit Report</a><a href="my-reports.html" class="active" aria-current="page">My Reports</a><a href="report-status.html">Report Status</a></nav>
+    <div class="user"><span id="userName">Muhammad Haikal</span> | <a href="login.html">Log out</a></div>
+  </header>
+
+  <main>
+    <h1>My Reports</h1>
+    <p class="intro">View and track reports submitted by your account.</p>
+
+    <div class="toolbar">
+      <div><label for="search">Search Reports</label>
+        <input type="text" id="search" placeholder="Search by report ID or title"></div>
+      <div><label for="filter">Filter by Status</label>
+        <select id="filter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+      <a href="submit-report.html" class="btn primary">Submit Report</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Report ID</th><th>Issue Title</th><th>Category</th><th>Date Submitted</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="reportRows"></tbody>
+      </table>
+    </div>
+    <div id="pagination" class="pagination"></div>
+    <p id="emptyMsg" hidden>No reports found. Try another search or status.</p>
+  </main>
+
+  <footer>
+    <span>UMT SmartReport | University Issue Reporting and Management System</span>
+    <span><a href="mailto:smartreport@example.com">Contact</a> | <a href="privacy.html">Privacy</a> | <a href="https://www.umt.edu.my" target="_blank" rel="noopener">UMT Website</a></span>
+  </footer>
+  <script src="js/report-pages.js"></script>
+</body>
+</html>
