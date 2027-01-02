@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UMT SmartReport - Student Dashboard</title>
+  <title>UMT SmartReport - User Dashboard</title>
   <link rel="stylesheet" href="css/student-dashboard.css">
 </head>
 <body>
@@ -40,38 +40,38 @@
             <button class="mark-read-btn" id="markAllRead">Mark all read</button>
           </div>
 
-          <ul class="notif-list">
+          <ul class="notif-list" id="notifList">
             <li class="notif-item unread" data-id="RPT-001">
               <span class="notif-dot notif-info"></span>
               <div class="notif-content">
-                <p><strong>RPT-001</strong> is now <strong>In Progress</strong>.</p>
+                <p><strong>RPT-001</strong> is now <strong>In Progress</strong> under Maintenance (PPH).</p>
                 <span class="notif-time">2 hours ago</span>
               </div>
             </li>
             <li class="notif-item unread" data-id="RPT-002">
               <span class="notif-dot notif-warning"></span>
               <div class="notif-content">
-                <p><strong>RPT-002</strong> received and pending review.</p>
+                <p><strong>RPT-002</strong> received and waiting for ICT / Technical (PED) review.</p>
                 <span class="notif-time">Yesterday</span>
               </div>
             </li>
             <li class="notif-item" data-id="RPT-003">
               <span class="notif-dot notif-success"></span>
               <div class="notif-content">
-                <p><strong>RPT-003</strong> has been <strong>Resolved</strong>.</p>
+                <p><strong>RPT-003</strong> has been <strong>Resolved</strong>. Feel free to leave feedback.</p>
                 <span class="notif-time">08 Nov 2026</span>
               </div>
             </li>
           </ul>
 
           <div class="notif-footer">
-            <a href="#my-reports" id="viewAllNotif">View all reports</a>
+            <a href="#trackIssuesSection" id="viewAllNotif">Track all issues</a>
           </div>
         </div>
       </div>
 
       <span class="divider">|</span>
-      <a href="#profile" class="profile-link">Muhammad Haikal</a>
+      <a href="#profileSection" class="profile-link" id="headerUserName">Muhammad Haikal</a>
       <span class="divider">|</span>
       <button class="logout-btn" id="logoutBtn">Log out</button>
     </div>
@@ -87,12 +87,11 @@
     <aside class="sidebar" id="sidebar">
       <p class="nav-title">NAVIGATION</p>
       <nav class="nav-menu">
-        <a href="student-dashboard.html" class="nav-link active">Dashboard</a>
-        <a href="#submit-report" class="nav-link">Submit Report</a>
-        <a href="#my-reports" class="nav-link">My Reports</a>
-        <a href="#report-status" class="nav-link">Report Status</a>
-        <a href="#feedback" class="nav-link">Feedback</a>
-        <a href="#profile" class="nav-link">Profile</a>
+        <a href="index.html" class="nav-link active">Dashboard</a>
+        <button type="button" class="nav-link nav-link-btn" id="navSubmitIssue">Submit Issue</button>
+        <a href="#trackIssuesSection" class="nav-link">Track My Issues</a>
+        <a href="feedback.html" class="nav-link">Feedback</a>
+        <a href="#profileSection" class="nav-link">Manage Profile</a>
       </nav>
     </aside>
 
@@ -101,30 +100,33 @@
 
       <!-- Page Heading -->
       <section class="welcome-section">
-        <h1>Student Dashboard</h1>
-        <p class="subtitle">Welcome, Muhammad Haikal</p>
+        <div class="welcome-top">
+          <h1>User Dashboard</h1>
+          <span class="role-badge" id="welcomeRoleBadge">Student</span>
+        </div>
+        <p class="subtitle">Welcome, <span id="welcomeUserName">Muhammad Haikal</span> &middot; <span id="welcomeUserId">S80171</span> &middot; Student, Lecturer &amp; Staff Portal</p>
       </section>
 
-      <!-- Summary Stat Cards -->
+      <!-- Summary Stat Cards (auto-synced with issue table) -->
       <section class="stats-grid">
         <div class="stat-card card-total">
-          <p class="stat-label">My Reports</p>
-          <h2 class="stat-value">12</h2>
+          <p class="stat-label">Total Submitted</p>
+          <h2 class="stat-value" id="totalCount">04</h2>
         </div>
 
         <div class="stat-card card-pending">
           <p class="stat-label">Pending</p>
-          <h2 class="stat-value">03</h2>
+          <h2 class="stat-value" id="pendingCount">01</h2>
         </div>
 
         <div class="stat-card card-progress">
           <p class="stat-label">In Progress</p>
-          <h2 class="stat-value">04</h2>
+          <h2 class="stat-value" id="inProgressCount">02</h2>
         </div>
 
         <div class="stat-card card-resolved">
           <p class="stat-label">Resolved</p>
-          <h2 class="stat-value">05</h2>
+          <h2 class="stat-value" id="resolvedCount">01</h2>
         </div>
       </section>
 
@@ -132,51 +134,146 @@
       <section class="section-block">
         <h3 class="section-title">Quick Actions</h3>
         <div class="actions-row">
-          <button class="btn btn-primary" id="btnSubmitReport">Submit New Report</button>
-          <button class="btn btn-secondary" id="btnMyReports">View My Reports</button>
+          <button type="button" class="btn btn-primary" id="btnSubmitIssue">Submit New Issue</button>
+          <button type="button" class="btn btn-secondary" id="btnTrackIssues">Track My Issues</button>
+          <a href="feedback.html" class="btn btn-secondary">Give Feedback</a>
         </div>
       </section>
 
-      <!-- Recent Student Reports Table -->
-      <section class="section-block">
-        <h3 class="section-title">Recent Student Reports</h3>
+      <!-- Track My Issues Table -->
+      <section class="section-block" id="trackIssuesSection">
+        <div class="section-header-row">
+          <h3 class="section-title">Track My Issues</h3>
+          <div class="filter-bar">
+            <input type="search" id="issueSearch" class="filter-input" placeholder="Search ID, issue, location...">
+            <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
         <div class="table-card">
           <div class="table-wrapper">
-            <table>
+            <table class="issues-table">
               <thead>
                 <tr>
-                  <th>Report ID</th>
-                  <th>Issue</th>
+                  <th>Issue ID</th>
+                  <th>Issue / Location</th>
+                  <th>Category</th>
+                  <th>Assigned Unit</th>
                   <th>Date</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="report-id">RPT-001</td>
-                  <td>Broken classroom chair</td>
-                  <td>12 Nov</td>
-                  <td><span class="status-badge status-progress">In Progress</span></td>
-                  <td><button class="view-btn" data-id="RPT-001">View</button></td>
-                </tr>
-                <tr>
-                  <td class="report-id">RPT-002</td>
-                  <td>Wi-Fi connection issue</td>
-                  <td>10 Nov</td>
-                  <td><span class="status-badge status-pending">Pending</span></td>
-                  <td><button class="view-btn" data-id="RPT-002">View</button></td>
-                </tr>
-                <tr>
-                  <td class="report-id">RPT-003</td>
-                  <td>Leaking washroom tap</td>
-                  <td>08 Nov</td>
-                  <td><span class="status-badge status-resolved">Resolved</span></td>
-                  <td><button class="view-btn" data-id="RPT-003">View</button></td>
-                </tr>
+              <tbody id="issuesTableBody">
+                <!-- Rows rendered by js/script.js -->
               </tbody>
             </table>
           </div>
+          <p class="empty-state" id="issuesEmptyState">No issues match your current search or filter.</p>
+        </div>
+      </section>
+
+      <!-- Manage Profile Section -->
+      <section class="section-block" id="profileSection">
+        <h3 class="section-title">Manage Profile</h3>
+        <div class="profile-grid">
+
+          <!-- Account Details Card -->
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <div class="avatar-circle" id="profileAvatar">MH</div>
+              <div>
+                <h4 id="profileCardName">Muhammad Haikal</h4>
+                <p class="profile-meta">
+                  <span class="role-badge role-badge-sm" id="profileCardRole">Student</span>
+                  <span id="profileCardId">S80171</span>
+                </p>
+              </div>
+            </div>
+
+            <form id="profileForm" class="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profileName">Full Name</label>
+                  <input type="text" id="profileName" class="text-input" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="profileId">User / Student ID</label>
+                  <input type="text" id="profileId" class="text-input" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profileRole">Role</label>
+                  <select id="profileRole" class="text-input">
+                    <option value="Student">Student</option>
+                    <option value="Lecturer">Lecturer</option>
+                    <option value="Staff">Staff</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="profileDept">Faculty / Department</label>
+                  <input type="text" id="profileDept" class="text-input" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profileEmail">Email Address</label>
+                  <input type="email" id="profileEmail" class="text-input" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="profilePhone">Phone Number</label>
+                  <input type="tel" id="profilePhone" class="text-input" required>
+                </div>
+              </div>
+
+              <p class="inline-msg" id="profileMsg"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Change Password Card -->
+          <div class="profile-card">
+            <h4 class="card-heading">Change Password</h4>
+            <p class="card-subtext">Update your account password to keep your SmartReport account secure.</p>
+
+            <form id="passwordForm" class="profile-form">
+              <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" class="text-input" placeholder="Enter current password">
+              </div>
+
+              <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" class="text-input" placeholder="Minimum 6 characters">
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" class="text-input" placeholder="Re-enter new password">
+              </div>
+
+              <p class="inline-msg" id="passwordMsg"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-secondary btn-full">Update Password</button>
+              </div>
+            </form>
+          </div>
+
         </div>
       </section>
 
@@ -185,7 +282,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <p>&copy; 2026 UMT SmartReport. All rights reserved.</p>
+    <p>&copy; 2026 UMT SmartReport. All rights reserved. &middot; University Issue Reporting and Management System</p>
     <div class="footer-links">
       <a href="#contact">Contact</a>
       <span>|</span>
@@ -193,13 +290,86 @@
     </div>
   </footer>
 
-  <!-- Report Details Modal -->
-  <div class="modal-backdrop" id="reportModal">
+  <!-- Submit New Issue Modal -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-header">
+        <h3>Submit New Issue</h3>
+        <button type="button" class="close-btn" id="closeSubmitModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="submitIssueForm">
+        <div class="modal-body submit-modal-body">
+          <div class="form-group">
+            <label for="issueTitle">Issue Title</label>
+            <input type="text" id="issueTitle" class="text-input" placeholder="e.g., Broken air-conditioning unit">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="issueCategory">Category</label>
+              <select id="issueCategory" class="text-input">
+                <option value="Facilities">Facilities</option>
+                <option value="Internet & IT">Internet &amp; IT</option>
+                <option value="Cleanliness">Cleanliness</option>
+                <option value="Electrical">Electrical</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="issuePriority">Priority</label>
+              <select id="issuePriority" class="text-input">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="issueLocation">Location</label>
+            <input type="text" id="issueLocation" class="text-input" placeholder="e.g., Block B, Lecture Room 204">
+          </div>
+
+          <div class="form-group">
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" class="text-input" rows="3" placeholder="Briefly describe the problem..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Issue Photo (Optional)</label>
+            <div class="file-upload-row">
+              <label for="issuePhotoInput" class="file-btn">Choose Photo</label>
+              <input type="file" id="issuePhotoInput" accept="image/*" hidden>
+              <span class="file-name" id="issuePhotoName">No file chosen</span>
+            </div>
+            <div class="submit-photo-box">
+              <img id="submitPhotoPreview" class="issue-photo" alt="Uploaded issue preview">
+              <div class="issue-photo-placeholder" id="submitPhotoPlaceholder">
+                <span>Photo preview will appear here</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="inline-msg error" id="submitFormError"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelSubmitBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Issue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Track Issue Details Modal -->
+  <div class="modal-backdrop" id="trackModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>Report Details</h3>
-        <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+        <h3>Track Issue Details</h3>
+        <button type="button" class="close-btn" id="closeTrackModal" aria-label="Close">&times;</button>
       </div>
+
       <div class="modal-body">
         <!-- Issue Photo -->
         <div class="issue-photo-box">
@@ -209,16 +379,78 @@
           </div>
         </div>
 
-        <p><strong>Report ID:</strong> <span id="modalId">-</span></p>
-        <p><strong>Issue:</strong> <span id="modalIssue">-</span></p>
-        <p><strong>Category:</strong> <span id="modalCategory">-</span></p>
-        <p><strong>Location:</strong> <span id="modalLocation">-</span></p>
-        <p><strong>Date Submitted:</strong> <span id="modalDate">-</span></p>
-        <p><strong>Status:</strong> <span id="modalStatus" class="status-badge">-</span></p>
-        <p><strong>Notes:</strong> <span id="modalNotes">-</span></p>
+        <!-- 4-Step Progress Tracker -->
+        <div class="progress-tracker" aria-label="Issue progress tracker">
+          <div class="tracker-line">
+            <div class="tracker-line-fill" id="trackerLineFill"></div>
+          </div>
+          <div class="tracker-step" data-step="1">
+            <span class="step-circle">1</span>
+            <span class="step-label">Submitted</span>
+          </div>
+          <div class="tracker-step" data-step="2">
+            <span class="step-circle">2</span>
+            <span class="step-label">Assigned</span>
+          </div>
+          <div class="tracker-step" data-step="3">
+            <span class="step-circle">3</span>
+            <span class="step-label">In Progress</span>
+          </div>
+          <div class="tracker-step" data-step="4">
+            <span class="step-circle">4</span>
+            <span class="step-label">Resolved</span>
+          </div>
+        </div>
+
+        <div class="detail-list">
+          <div class="detail-row">
+            <strong>Issue ID</strong>
+            <span id="modalId">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Issue</strong>
+            <span id="modalIssue">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Category</strong>
+            <span id="modalCategory">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Location</strong>
+            <span id="modalLocation">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Assigned Unit</strong>
+            <span id="modalUnit">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Priority</strong>
+            <span id="modalPriority" class="priority-badge">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Date Submitted</strong>
+            <span id="modalDate">-</span>
+          </div>
+          <div class="detail-row">
+            <strong>Status</strong>
+            <span id="modalStatus" class="status-badge">-</span>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <strong>Issue Description</strong>
+          <p id="modalDesc">-</p>
+        </div>
+
+        <div class="notes-box notes-box-accent">
+          <strong>Latest Maintenance Update</strong>
+          <p id="modalUpdateNote">-</p>
+        </div>
       </div>
+
       <div class="modal-footer">
-        <button class="btn btn-primary" id="modalCloseBtn">Close</button>
+        <a href="feedback.html" class="btn btn-secondary" id="modalFeedbackLink">Give Feedback</a>
+        <button type="button" class="btn btn-primary" id="trackModalCloseBtn">Close</button>
       </div>
     </div>
   </div>
