@@ -1,0 +1,116 @@
+/* ABOUT US PAGE */
+
+.about-hero {
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.about-hero h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.about-hero p {
+    font-size: 17px;
+}
+
+.about-section {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.about-content h2 {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+/* MISSION AND VISION */
+
+.mission-vision {
+    display: flex;
+    gap: 25px;
+    padding: 30px 8% 60px;
+}
+
+.mv-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 10px;
+    flex: 1;
+    text-align: center;
+}
+
+.mv-card h2 {
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.mv-card p {
+    color: var(--text-secondary);
+}
+
+/* OBJECTIVES */
+
+.objectives {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.objectives h2 {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.objective-container {
+    display: flex;
+    gap: 25px;
+}
+
+.objective-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 20px;
+    flex: 1;
+}
+
+.objective-card h3 {
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.objective-card p {
+    color: var(--text-secondary);
+}
+
+/* RESPONSIVE ABOUT PAGE */
+
+@media (max-width: 768px) {
+    .mission-vision,
+    .objective-container {
+        flex-direction: column;
+    }
+
+    .about-hero h1 {
+        font-size: 30px;
+    }
+}
