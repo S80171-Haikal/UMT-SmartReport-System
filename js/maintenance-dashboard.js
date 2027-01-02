@@ -8,7 +8,7 @@ const maintenanceTasks = {
     priority: "Medium",
     priorityClass: "priority-medium",
     status: "Assigned",
-    image: "img/tsk-301.jpg",
+    image: "img/rpt-001.jpg",
     notes: "Backrest screw came loose. Replacement bolt required."
   },
   "TSK-302": {
