@@ -1,0 +1,130 @@
+/* CONTACT US PAGE */
+
+.contact-hero {
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.contact-hero h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.contact-hero p {
+    font-size: 17px;
+}
+
+.contact-section {
+    display: flex;
+    gap: 40px;
+    padding: 60px 8%;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: var(--primary);
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.contact-info > p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    margin-bottom: 25px;
+}
+
+.contact-item h3 {
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: var(--text-secondary);
+}
+
+.contact-form {
+    flex: 1;
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    font-weight: bold;
+    margin: 12px 0 6px;
+    color: var(--text-primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--secondary);
+}
+
+.contact-form button {
+    margin-top: 20px;
+    padding: 13px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    opacity: 0.85;
+}
+
+#formMessage {
+    margin-top: 15px;
+    color: var(--success, #15803D);
+}
+
+/* RESPONSIVE CONTACT PAGE */
+
+@media (max-width: 768px) {
+    .contact-section {
+        flex-direction: column;
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 100%;
+    }
+
+    .contact-hero h1 {
+        font-size: 30px;
+    }
+}
